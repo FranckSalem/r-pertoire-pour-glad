@@ -62,6 +62,10 @@ public class MainActivity extends Activity {
   }
 
   @Override protected void onResume() { super.onResume(); live = this; Scheduler.tick(this); changed(); }
+  @Override public void onConfigurationChanged(android.content.res.Configuration n) {
+    super.onConfigurationChanged(n);
+    if (ready) web.evaluateJavascript("App.theme()", null);
+  }
   @Override protected void onDestroy() { if (live == this) live = null; super.onDestroy(); }
   @Override public void onRequestPermissionsResult(int r, String[] p, int[] g) { changed(); }
 
@@ -99,6 +103,8 @@ public class MainActivity extends Activity {
       } catch (Exception e) { }
       return a.toString();
     }
+
+    @JavascriptInterface public boolean dark() { return (getResources().getConfiguration().uiMode & 0x30) == 0x20; }
 
     @JavascriptInterface public void cancel(String id) { Notifs.nm(MainActivity.this).cancel(Notifs.nid(id)); }
 

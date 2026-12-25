@@ -178,7 +178,7 @@ P.reglages = () => {
 /* ---------- Affichage ---------- */
 const NAV = [['accueil', 'Accueil', 'accueil'], ['repertoire', 'Répertoire', 'repertoire'], ['communiques', 'Communiqués', 'communique'], ['messages', 'Messages', 'message'], ['rappels', 'Rappels', 'autre']];
 function theme() {
-  const n = S.theme === 'nuit' || (S.theme === 'auto' && matchMedia('(prefers-color-scheme:dark)').matches);
+  const n = S.theme === 'nuit' || (S.theme === 'auto' && Native.dark());
   document.documentElement.dataset.t = n ? 'nuit' : 'jour';
   Native.bars('#0E3B39', !n, n ? '#102625' : '#FFFFFF');
 }
@@ -356,9 +356,9 @@ document.addEventListener('click', e => {
   if (b && !b.disabled) A[b.dataset.a](b.dataset.v, b);
 });
 document.addEventListener('change', e => { const c = e.target.dataset.c; if (c) { S[c] = e.target.value.trim() || (c === 'group' ? 'Glad' : ''); sauver(); } });
-matchMedia('(prefers-color-scheme:dark)').addEventListener('change', theme);
 
 window.App = {
+  theme,
   go(p, id) { fermer(); aller(p); if (id && S.coms.some(c => c.id === id)) envoyer('com', id); else if (p === 'messages' && duJour()) envoyer('msg', duJour().id); },
   // Appelée au retour dans l'application ou après une notification. Un formulaire ouvert n'est pas perdu.
   reload() { lire(); if (page !== 'reglages' || document.activeElement.tagName !== 'INPUT') rendre(); },

@@ -55,6 +55,7 @@ section>h2{font-size:20px;margin:0 4px 10px;display:flex;align-items:center;just
 .coche.ok{background:var(--menthe);border-color:var(--menthe);color:#06231D}
 .fait b{text-decoration:line-through;text-decoration-thickness:1.5px;color:var(--doux)}
 .alerte{background:var(--or);color:#2A1C00;border-radius:18px;padding:16px;margin-bottom:10px}
+.alerte+h2{margin-top:20px}
 .alerte .btn{margin-top:12px;background:#2A1C00;border-color:#2A1C00;color:#fff}
 nav{position:fixed;inset:auto 0 0 0;background:var(--nav);display:flex;padding:6px 4px 8px;border-top:1px solid var(--trait);z-index:5}
 nav button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11.5px;font-weight:550;color:var(--doux);min-height:52px;justify-content:center;border-radius:12px}

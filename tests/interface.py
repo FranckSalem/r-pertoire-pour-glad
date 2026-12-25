@@ -3,7 +3,7 @@ import os, sys, pathlib
 from playwright.sync_api import sync_playwright
 R = pathlib.Path(__file__).resolve().parent.parent; O = R/'build/ecrans'; O.mkdir(parents=True, exist_ok=True)
 SHIM = """window.J=[];window.Native={load:()=>localStorage.e||'',save:s=>{localStorage.e=s;return true},cancel:i=>J.push('annule '+i),
-status:()=>localStorage.st||'{"notifs":true,"batterie":true}',askNotifs(){},askBattery(){},sounds(){},test(){},share:(t,w)=>J.push('part '+w+' '+t),copy(){},link:u=>J.push('lien '+u),bars(){},
+status:()=>localStorage.st||'{"notifs":true,"batterie":true}',dark:()=>false,askNotifs(){},askBattery(){},sounds(){},test(){},share:(t,w)=>J.push('part '+w+' '+t),copy(){},link:u=>J.push('lien '+u),bars(){},
 next:n=>{const s=JSON.parse(localStorage.e),o=[];for(let i=0;i<9;i++){const d=plus(new Date(),i);s.rules.forEach(r=>{if(tombe(r,d)&&!(r.cat=='repertoire'&&envoyee(iso(plus(lundi(d),7)))))r.times.forEach(t=>{const a=+loc(iso(d)+'T'+t);if(a>Date.now())o.push({at:a,cat:r.cat,title:r.title,alarm:r.alarm})})})}return JSON.stringify(o.sort((a,b)=>a.at-b.at).slice(0,n))}};"""
 bad = []
 def ok(n, c):
