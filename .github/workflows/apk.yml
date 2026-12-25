@@ -1,0 +1,29 @@
+name: Compiler l'APK
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  apk:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq openjdk-17-jdk-headless aapt dalvik-exchange apksigner zipalign libandroid-23-java libandroid-json-java
+      - name: Tests du calcul des rappels
+        run: |
+          mkdir /tmp/t
+          javac -encoding UTF-8 -cp /usr/share/java/com.android.json.jar -d /tmp/t src/cd/salem/glad/Planner.java tests/PlannerTest.java
+          java -cp /tmp/t:/usr/share/java/com.android.json.jar cd.salem.glad.PlannerTest
+      - name: Compilation
+        env:
+          CLE_BASE64: ${{ secrets.CLE_BASE64 }}
+          CLE_MDP: ${{ secrets.CLE_MDP }}
+        run: |
+          if [ -n "$CLE_BASE64" ]; then echo "$CLE_BASE64" | base64 -d > "$RUNNER_TEMP/cle.p12"; export CLE="$RUNNER_TEMP/cle.p12"; fi
+          ./build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Glad-Rappels
+          path: build/Glad-Rappels.apk
