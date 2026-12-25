@@ -1,0 +1,250 @@
++ P=cd.salem.glad
++ adb root
+restarting adbd as root
++ sleep 4
++ adb wait-for-device
++ adb shell settings put global auto_time 0
++ adb shell setprop persist.sys.timezone Africa/Kinshasa
++ adb shell date 122722002026.00
+Sun Dec 27 22:00:00 WAT 2026
++ adb shell am broadcast -a android.intent.action.TIME_SET
++ adb install build/Glad-Rappels.apk
+Serving...
+All files should be loaded. Notifying the device.
+Performing Incremental Install
+Success
+Install command complete in 2352 ms
++ adb logcat -c
++ adb shell am start -W -n cd.salem.glad/.MainActivity
+Starting: Intent { cmp=cd.salem.glad/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: cd.salem.glad/.MainActivity
+TotalTime: 5071
+WaitTime: 5097
+Complete
++ sleep 12
++ shot 1-ouverture
++ adb exec-out screencap -p
++ adb shell pm grant cd.salem.glad android.permission.POST_NOTIFICATIONS
++ adb shell input keyevent HOME
++ sleep 2
++ adb shell am start -n cd.salem.glad/.MainActivity
+Starting: Intent { cmp=cd.salem.glad/.MainActivity }
+Warning: Activity not started, its current task has been brought to the front
++ sleep 5
++ shot 2-accueil
++ adb exec-out screencap -p
++ adb shell run-as cd.salem.glad ls files
+run-as: package not debuggable: cd.salem.glad
++ adb shell ls -l /data/data/cd.salem.glad/files
+total 12
+-rw------- 1 u0_a192 u0_a192 4221 2026-12-27 22:00 etat.json
++ adb shell dumpsys alarm
++ head -40
++ grep -A8 cd.salem.glad
+    RTC_WAKEUP #15: Alarm{8b6a744 type 0 origWhen 1798407000000 whenElapsed 1848746 cd.salem.glad}
+      tag=*walarm*:SONNER
+      type=RTC_WAKEUP origWhen=2026-12-27 21:30:00.000 window=0 exactAllowReason=policy_permission repeatInterval=0 count=0 flags=0x3
+      policyWhenElapsed: requester=+29m27s258ms app_standby=-5s942ms device_idle=-- battery_saver=-- tare=-5s942ms
+      whenElapsed=+29m27s258ms maxWhenElapsed=+29m27s258ms
+      Alarm clock:
+        triggerTime=2026-12-27 21:30:00.000
+        showIntent=PendingIntent{f54202d: PendingIntentRecord{86d9962 cd.salem.glad startActivity}}
+      operation=PendingIntent{f325af3: PendingIntentRecord{b18f3b0 cd.salem.glad broadcastIntent}}
+      idle-options=Bundle[{android.pendingIntent.backgroundActivityAllowed=false, android:broadcast.temporaryAppAllowlistReasonCode=301, android:broadcast.temporaryAppAllowlistDuration=10000, android:broadcast.temporaryAppAllowlistReason=, android:broadcast.temporaryAppAllowlistType=0, android:broadcast.flags=8}]
+    ELAPSED #16: Alarm{dff9229 type 3 origWhen 1873357 whenElapsed 1873357 com.google.android.gms}
+      tag=*alarm*:com.google.android.gms.common.operation.LOG_CORE_ANALYTICS
+      type=ELAPSED origWhen=+29m51s869ms window=+22m30s0ms repeatInterval=0 count=0 flags=0x0
+      policyWhenElapsed: requester=+29m51s869ms app_standby=-2s655ms device_idle=-- battery_saver=-8s131ms tare=-8s131ms
+      whenElapsed=+29m51s869ms maxWhenElapsed=+52m21s869ms
+      operation=PendingIntent{90fe9ae: PendingIntentRecord{f8db34f com.google.android.gms/com.google.android.gms.core startService}}
+    ELAPSED #17: Alarm{a119adc type 3 origWhen 2622825 whenElapsed 2622825 com.google.android.gms}
+--
+  Next wake from idle: Alarm{8b6a744 type 0 origWhen 1798407000000 whenElapsed 1848746 cd.salem.glad}
+    tag=*walarm*:SONNER
+    type=RTC_WAKEUP origWhen=2026-12-27 21:30:00.000 window=0 exactAllowReason=policy_permission repeatInterval=0 count=0 flags=0x3
+    policyWhenElapsed: requester=+29m27s258ms app_standby=-5s942ms device_idle=-- battery_saver=-- tare=-5s942ms
+    whenElapsed=+29m27s258ms maxWhenElapsed=+29m27s258ms
+    Alarm clock:
+      triggerTime=2026-12-27 21:30:00.000
+      showIntent=PendingIntent{f54202d: PendingIntentRecord{86d9962 cd.salem.glad startActivity}}
+    operation=PendingIntent{f325af3: PendingIntentRecord{b18f3b0 cd.salem.glad broadcastIntent}}
+    idle-options=Bundle[{android.pendingIntent.backgroundActivityAllowed=false, android:broadcast.temporaryAppAllowlistReasonCode=301, android:broadcast.temporaryAppAllowlistDuration=10000, android:broadcast.temporaryAppAllowlistReason=, android:broadcast.temporaryAppAllowlistType=0, android:broadcast.flags=8}]
+  
+  Past-due non-wakeup alarms: (none)
+    Number of delayed alarms: 0, total delay time: 0
+    Max delay time: 0, max non-interactive time: 0
+  
+  Broadcast ref count: 0
+  PendingIntent send count: 5
++ adb shell input keyevent HOME
++ sleep 2
++ adb shell am kill cd.salem.glad
++ sleep 1
+++ adb shell pidof cd.salem.glad
++ echo 'processus: '
+processus: 
++ adb shell date 122722292026.50
+Sun Dec 27 22:29:50 WAT 2026
++ sleep 25
++ notes '22:30 attendu'
+++ adb shell date
++ echo '== 22:30 attendu Sun Dec 27 22:30:15 WAT 2026'
+== 22:30 attendu Sun Dec 27 22:30:15 WAT 2026
++ adb shell dumpsys notification --noredact
++ grep -E 'NotificationRecord.*cd.salem.glad|android.title=|android.text=|mSound='
++ grep -A4 cd.salem.glad
+    NotificationRecord(0x0c9eb595: pkg=cd.salem.glad user=UserHandle{0} id=106723376 tag=null importance=4 key=0|cd.salem.glad|106723376|null|10192: Notification(channel=alarme1 shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x10 color=0xff0e3b39 category=alarm actions=2 vis=PUBLIC))
+                android.title=String (Envoie la liste maintenant)
+                android.text=String (Il reste 1 h 28 avant dimanche 23 h 59. La liste est encore vide.)
+      mSound= android.resource://cd.salem.glad/2130968576
+      effectiveNotificationChannel=NotificationChannel{mId='alarme1', mName=Alarmes, mDescription=hasDescription , mImportance=4, mBypassDnd=false, mLockscreenVisibility=-1000, mSound=android.resource://cd.salem.glad/2130968576, mLights=false, mLightColor=0, mVibration=[0, 500, 300, 500, 900, 500, 300, 500, 900, 500, 300, 500], mUserLockedFields=0, mUserVisibleTaskShown=false, mVibrationEnabled=true, mShowBadge=true, mDeleted=false, mDeletedTimeMs=-1, mGroup='null', mAudioAttributes=AudioAttributes: usage=USAGE_ALARM content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null, mBlockableSystem=false, mAllowBubbles=-1, mImportanceLockedDefaultApp=false, mOriginalImp=4, mParent=null, mConversationId=null, mDemoted=false, mImportantConvo=false}
+      mSound= content://settings/system/notification_sound
+      effectiveNotificationChannel=NotificationChannel{mId='DEVELOPER', mName=Developer messages, mDescription=, mImportance=2, mBypassDnd=false, mLockscreenVisibility=-1000, mSound=content://settings/system/notification_sound, mLights=false, mLightColor=0, mVibration=null, mUserLockedFields=0, mUserVisibleTaskShown=false, mVibrationEnabled=false, mShowBadge=true, mDeleted=false, mDeletedTimeMs=-1, mGroup='null', mAudioAttributes=AudioAttributes: usage=USAGE_NOTIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null, mBlockableSystem=true, mAllowBubbles=-1, mImportanceLockedDefaultApp=true, mOriginalImp=2, mParent=null, mConversationId=null, mDemoted=false, mImportantConvo=false}
+                android.title=String (Serial console enabled)
+                android.text=String (Performance is impacted. To disable, check bootloader.)
+--
+        NotificationChannel{mId='alarme1', mName=Alarmes, mDescription=hasDescription , mImportance=4, mBypassDnd=false, mLockscreenVisibility=-1000, mSound=android.resource://cd.salem.glad/2130968576, mLights=false, mLightColor=0, mVibration=[0, 500, 300, 500, 900, 500, 300, 500, 900, 500, 300, 500], mUserLockedFields=0, mUserVisibleTaskShown=false, mVibrationEnabled=true, mShowBadge=true, mDeleted=false, mDeletedTimeMs=-1, mGroup='null', mAudioAttributes=AudioAttributes: usage=USAGE_ALARM content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null, mBlockableSystem=false, mAllowBubbles=-1, mImportanceLockedDefaultApp=false, mOriginalImp=4, mParent=null, mConversationId=null, mDemoted=false, mImportantConvo=false}
+        NotificationChannel{mId='rappels1', mName=Rappels, mDescription=hasDescription , mImportance=4, mBypassDnd=false, mLockscreenVisibility=-1000, mSound=android.resource://cd.salem.glad/2130968577, mLights=false, mLightColor=0, mVibration=[0, 200, 120, 200], mUserLockedFields=0, mUserVisibleTaskShown=false, mVibrationEnabled=true, mShowBadge=true, mDeleted=false, mDeletedTimeMs=-1, mGroup='null', mAudioAttributes=AudioAttributes: usage=USAGE_NOTIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null, mBlockableSystem=false, mAllowBubbles=-1, mImportanceLockedDefaultApp=false, mOriginalImp=4, mParent=null, mConversationId=null, mDemoted=false, mImportantConvo=false}
+        NotificationChannel{mId='ALR', mName=Alerts, mDescription=, mImportance=4, mBypassDnd=false, mLockscreenVisibility=-1000, mSound=content://settings/system/notification_sound, mLights=false, mLightColor=0, mVibration=null, mUserLockedFields=0, mUserVisibleTaskShown=false, mVibrationEnabled=false, mShowBadge=true, mDeleted=false, mDeletedTimeMs=-1, mGroup='null', mAudioAttributes=AudioAttributes: usage=USAGE_NOTIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null, mBlockableSystem=false, mAllowBubbles=-1, mImportanceLockedDefaultApp=true, mOriginalImp=4, mParent=null, mConversationId=null, mDemoted=false, mImportantConvo=false}
+        NotificationChannel{mId='BAT', mName=Battery, mDescription=, mImportance=5, mBypassDnd=false, mLockscreenVisibility=-1000, mSound=file:///product/media/audio/ui/LowBattery.ogg, mLights=false, mLightColor=0, mVibration=null, mUserLockedFields=0, mUserVisibleTaskShown=false, mVibrationEnabled=false, mShowBadge=true, mDeleted=false, mDeletedTimeMs=-1, mGroup='null', mAudioAttributes=AudioAttributes: usage=USAGE_NOTIFICATION_EVENT content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null, mBlockableSystem=true, mAllowBubbles=-1, mImportanceLockedDefaultApp=true, mOriginalImp=5, mParent=null, mConversationId=null, mDemoted=false, mImportantConvo=false}
+        NotificationChannel{mId='DSK', mName=Storage, mDescription=, mImportance=2, mBypassDnd=false, mLockscreenVisibility=-1000, mSound=content://settings/system/notification_sound, mLights=false, mLightColor=0, mVibration=null, mUserLockedFields=0, mUserVisibleTaskShown=false, mVibrationEnabled=false, mShowBadge=true, mDeleted=false, mDeletedTimeMs=-1, mGroup='null', mAudioAttributes=AudioAttributes: usage=USAGE_NOTIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null, mBlockableSystem=false, mAllowBubbles=-1, mImportanceLockedDefaultApp=true, mOriginalImp=2, mParent=null, mConversationId=null, mDemoted=false, mImportantConvo=false}
+        NotificationChannel{mId='HNT', mName=Hints, mDescription=, mImportance=3, mBypassDnd=false, mLockscreenVisibility=-1000, mSound=content://settings/system/notification_sound, mLights=false, mLightColor=0, mVibration=null, mUserLockedFields=0, mUserVisibleTaskShown=false, mVibrationEnabled=false, mShowBadge=true, mDeleted=false, mDeletedTimeMs=-1, mGroup='null', mAudioAttributes=AudioAttributes: usage=USAGE_NOTIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null, mBlockableSystem=false, mAllowBubbles=-1, mImportanceLockedDefaultApp=true, mOriginalImp=3, mParent=null, mConversationId=null, mDemoted=false, mImportantConvo=false}
++ adb shell cmd statusbar expand-notifications
++ sleep 3
++ shot 3-notification
++ adb exec-out screencap -p
++ adb shell uiautomator dump /sdcard/u.xml
+UI hierchary dumped to: /sdcard/u.xml
++ adb pull /sdcard/u.xml resultats/u.xml
+/sdcard/u.xml: 1 file pulled, 0 skipped. 11.9 MB/s (43045 bytes in 0.003s)
+++ python3 -
++ XY='291 955'
++ echo 'bouton: 291 955'
+bouton: 291 955
++ '[' -n '291 955' ']'
++ adb shell input tap 291 955
++ sleep 4
++ notes 'après Liste envoyée : rien'
+++ adb shell date
++ echo '== après Liste envoyée : rien Sun Dec 27 22:30:24 WAT 2026'
+== après Liste envoyée : rien Sun Dec 27 22:30:24 WAT 2026
++ adb shell dumpsys notification --noredact
++ grep -E 'NotificationRecord.*cd.salem.glad|android.title=|android.text=|mSound='
++ grep -A4 cd.salem.glad
+        NotificationChannel{mId='alarme1', mName=Alarmes, mDescription=hasDescription , mImportance=4, mBypassDnd=false, mLockscreenVisibility=-1000, mSound=android.resource://cd.salem.glad/2130968576, mLights=false, mLightColor=0, mVibration=[0, 500, 300, 500, 900, 500, 300, 500, 900, 500, 300, 500], mUserLockedFields=0, mUserVisibleTaskShown=false, mVibrationEnabled=true, mShowBadge=true, mDeleted=false, mDeletedTimeMs=-1, mGroup='null', mAudioAttributes=AudioAttributes: usage=USAGE_ALARM content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null, mBlockableSystem=false, mAllowBubbles=-1, mImportanceLockedDefaultApp=false, mOriginalImp=4, mParent=null, mConversationId=null, mDemoted=false, mImportantConvo=false}
+        NotificationChannel{mId='rappels1', mName=Rappels, mDescription=hasDescription , mImportance=4, mBypassDnd=false, mLockscreenVisibility=-1000, mSound=android.resource://cd.salem.glad/2130968577, mLights=false, mLightColor=0, mVibration=[0, 200, 120, 200], mUserLockedFields=0, mUserVisibleTaskShown=false, mVibrationEnabled=true, mShowBadge=true, mDeleted=false, mDeletedTimeMs=-1, mGroup='null', mAudioAttributes=AudioAttributes: usage=USAGE_NOTIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null, mBlockableSystem=false, mAllowBubbles=-1, mImportanceLockedDefaultApp=false, mOriginalImp=4, mParent=null, mConversationId=null, mDemoted=false, mImportantConvo=false}
+        NotificationChannel{mId='ALR', mName=Alerts, mDescription=, mImportance=4, mBypassDnd=false, mLockscreenVisibility=-1000, mSound=content://settings/system/notification_sound, mLights=false, mLightColor=0, mVibration=null, mUserLockedFields=0, mUserVisibleTaskShown=false, mVibrationEnabled=false, mShowBadge=true, mDeleted=false, mDeletedTimeMs=-1, mGroup='null', mAudioAttributes=AudioAttributes: usage=USAGE_NOTIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null, mBlockableSystem=false, mAllowBubbles=-1, mImportanceLockedDefaultApp=true, mOriginalImp=4, mParent=null, mConversationId=null, mDemoted=false, mImportantConvo=false}
+        NotificationChannel{mId='BAT', mName=Battery, mDescription=, mImportance=5, mBypassDnd=false, mLockscreenVisibility=-1000, mSound=file:///product/media/audio/ui/LowBattery.ogg, mLights=false, mLightColor=0, mVibration=null, mUserLockedFields=0, mUserVisibleTaskShown=false, mVibrationEnabled=false, mShowBadge=true, mDeleted=false, mDeletedTimeMs=-1, mGroup='null', mAudioAttributes=AudioAttributes: usage=USAGE_NOTIFICATION_EVENT content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null, mBlockableSystem=true, mAllowBubbles=-1, mImportanceLockedDefaultApp=true, mOriginalImp=5, mParent=null, mConversationId=null, mDemoted=false, mImportantConvo=false}
+        NotificationChannel{mId='DSK', mName=Storage, mDescription=, mImportance=2, mBypassDnd=false, mLockscreenVisibility=-1000, mSound=content://settings/system/notification_sound, mLights=false, mLightColor=0, mVibration=null, mUserLockedFields=0, mUserVisibleTaskShown=false, mVibrationEnabled=false, mShowBadge=true, mDeleted=false, mDeletedTimeMs=-1, mGroup='null', mAudioAttributes=AudioAttributes: usage=USAGE_NOTIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null, mBlockableSystem=false, mAllowBubbles=-1, mImportanceLockedDefaultApp=true, mOriginalImp=2, mParent=null, mConversationId=null, mDemoted=false, mImportantConvo=false}
+        NotificationChannel{mId='HNT', mName=Hints, mDescription=, mImportance=3, mBypassDnd=false, mLockscreenVisibility=-1000, mSound=content://settings/system/notification_sound, mLights=false, mLightColor=0, mVibration=null, mUserLockedFields=0, mUserVisibleTaskShown=false, mVibrationEnabled=false, mShowBadge=true, mDeleted=false, mDeletedTimeMs=-1, mGroup='null', mAudioAttributes=AudioAttributes: usage=USAGE_NOTIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null, mBlockableSystem=false, mAllowBubbles=-1, mImportanceLockedDefaultApp=true, mOriginalImp=3, mParent=null, mConversationId=null, mDemoted=false, mImportantConvo=false}
++ adb shell cat /data/data/cd.salem.glad/files/etat.json
++ grep -o '"lists":{[^}]*}'
+"lists":{"2026-12-28":{"songs":[],"note":"","sentAt":1798407020984}
++ adb shell date 122723142026.50
+Sun Dec 27 23:14:50 WAT 2026
++ sleep 20
++ notes '23:15 : silence attendu'
+++ adb shell date
++ echo '== 23:15 : silence attendu Sun Dec 27 23:15:10 WAT 2026'
+== 23:15 : silence attendu Sun Dec 27 23:15:10 WAT 2026
++ grep -E 'NotificationRecord.*cd.salem.glad|android.title=|android.text=|mSound='
++ grep -A4 cd.salem.glad
++ adb shell dumpsys notification --noredact
+        NotificationChannel{mId='alarme1', mName=Alarmes, mDescription=hasDescription , mImportance=4, mBypassDnd=false, mLockscreenVisibility=-1000, mSound=android.resource://cd.salem.glad/2130968576, mLights=false, mLightColor=0, mVibration=[0, 500, 300, 500, 900, 500, 300, 500, 900, 500, 300, 500], mUserLockedFields=0, mUserVisibleTaskShown=false, mVibrationEnabled=true, mShowBadge=true, mDeleted=false, mDeletedTimeMs=-1, mGroup='null', mAudioAttributes=AudioAttributes: usage=USAGE_ALARM content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null, mBlockableSystem=false, mAllowBubbles=-1, mImportanceLockedDefaultApp=false, mOriginalImp=4, mParent=null, mConversationId=null, mDemoted=false, mImportantConvo=false}
+        NotificationChannel{mId='rappels1', mName=Rappels, mDescription=hasDescription , mImportance=4, mBypassDnd=false, mLockscreenVisibility=-1000, mSound=android.resource://cd.salem.glad/2130968577, mLights=false, mLightColor=0, mVibration=[0, 200, 120, 200], mUserLockedFields=0, mUserVisibleTaskShown=false, mVibrationEnabled=true, mShowBadge=true, mDeleted=false, mDeletedTimeMs=-1, mGroup='null', mAudioAttributes=AudioAttributes: usage=USAGE_NOTIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null, mBlockableSystem=false, mAllowBubbles=-1, mImportanceLockedDefaultApp=false, mOriginalImp=4, mParent=null, mConversationId=null, mDemoted=false, mImportantConvo=false}
+        NotificationChannel{mId='ALR', mName=Alerts, mDescription=, mImportance=4, mBypassDnd=false, mLockscreenVisibility=-1000, mSound=content://settings/system/notification_sound, mLights=false, mLightColor=0, mVibration=null, mUserLockedFields=0, mUserVisibleTaskShown=false, mVibrationEnabled=false, mShowBadge=true, mDeleted=false, mDeletedTimeMs=-1, mGroup='null', mAudioAttributes=AudioAttributes: usage=USAGE_NOTIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null, mBlockableSystem=false, mAllowBubbles=-1, mImportanceLockedDefaultApp=true, mOriginalImp=4, mParent=null, mConversationId=null, mDemoted=false, mImportantConvo=false}
+        NotificationChannel{mId='BAT', mName=Battery, mDescription=, mImportance=5, mBypassDnd=false, mLockscreenVisibility=-1000, mSound=file:///product/media/audio/ui/LowBattery.ogg, mLights=false, mLightColor=0, mVibration=null, mUserLockedFields=0, mUserVisibleTaskShown=false, mVibrationEnabled=false, mShowBadge=true, mDeleted=false, mDeletedTimeMs=-1, mGroup='null', mAudioAttributes=AudioAttributes: usage=USAGE_NOTIFICATION_EVENT content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null, mBlockableSystem=true, mAllowBubbles=-1, mImportanceLockedDefaultApp=true, mOriginalImp=5, mParent=null, mConversationId=null, mDemoted=false, mImportantConvo=false}
+        NotificationChannel{mId='DSK', mName=Storage, mDescription=, mImportance=2, mBypassDnd=false, mLockscreenVisibility=-1000, mSound=content://settings/system/notification_sound, mLights=false, mLightColor=0, mVibration=null, mUserLockedFields=0, mUserVisibleTaskShown=false, mVibrationEnabled=false, mShowBadge=true, mDeleted=false, mDeletedTimeMs=-1, mGroup='null', mAudioAttributes=AudioAttributes: usage=USAGE_NOTIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null, mBlockableSystem=false, mAllowBubbles=-1, mImportanceLockedDefaultApp=true, mOriginalImp=2, mParent=null, mConversationId=null, mDemoted=false, mImportantConvo=false}
+        NotificationChannel{mId='HNT', mName=Hints, mDescription=, mImportance=3, mBypassDnd=false, mLockscreenVisibility=-1000, mSound=content://settings/system/notification_sound, mLights=false, mLightColor=0, mVibration=null, mUserLockedFields=0, mUserVisibleTaskShown=false, mVibrationEnabled=false, mShowBadge=true, mDeleted=false, mDeletedTimeMs=-1, mGroup='null', mAudioAttributes=AudioAttributes: usage=USAGE_NOTIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null, mBlockableSystem=false, mAllowBubbles=-1, mImportanceLockedDefaultApp=true, mOriginalImp=3, mParent=null, mConversationId=null, mDemoted=false, mImportantConvo=false}
++ adb shell dumpsys alarm
++ grep -A8 'RTC_WAKEUP.*cd.salem.glad'
++ head -20
+    RTC_WAKEUP #28: Alarm{60cdd36 type 0 origWhen 1798437600000 whenElapsed 28029777 cd.salem.glad}
+      tag=*walarm*:SONNER
+      type=RTC_WAKEUP origWhen=2026-12-28 06:00:00.000 window=0 exactAllowReason=policy_permission repeatInterval=0 count=0 flags=0x5
+      policyWhenElapsed: requester=+7h44m49s907ms app_standby=-19s700ms device_idle=-- battery_saver=-19s700ms tare=-19s700ms
+      whenElapsed=+7h44m49s907ms maxWhenElapsed=+7h44m49s907ms
+      operation=PendingIntent{ca4d437: PendingIntentRecord{b18f3b0 cd.salem.glad broadcastIntent}}
+      idle-options=Bundle[{android.pendingIntent.backgroundActivityAllowed=false, android:broadcast.temporaryAppAllowlistReasonCode=302, android:broadcast.temporaryAppAllowlistDuration=10000, android:broadcast.temporaryAppAllowlistReason=, android:broadcast.temporaryAppAllowlistType=0, android:broadcast.flags=8}]
+    ELAPSED #29: Alarm{4614da4 type 3 origWhen 28745779 whenElapsed 28745779 com.google.android.gms}
+      tag=*alarm*:com.google.android.location.ALARM_WAKEUP_IN_OUT_DOOR_COLLECTOR
++ adb reboot
++ sleep 20
++ adb wait-for-device
+++ adb shell getprop sys.boot_completed
+++ tr -d '\r'
++ '[' '' = 1 ']'
++ sleep 3
+++ adb shell getprop sys.boot_completed
+++ tr -d '\r'
++ '[' '' = 1 ']'
++ sleep 3
+++ tr -d '\r'
+++ adb shell getprop sys.boot_completed
++ '[' '' = 1 ']'
++ sleep 3
+++ tr -d '\r'
+++ adb shell getprop sys.boot_completed
++ '[' 1 = 1 ']'
++ sleep 25
++ adb root
++ sleep 4
++ adb wait-for-device
++ adb shell settings put global auto_time 0
++ adb shell date
+Fri Dec 25 22:19:38 UTC 2026
++ echo '== alarmes après redémarrage'
+== alarmes après redémarrage
++ adb shell dumpsys alarm
++ grep -A8 'RTC_WAKEUP.*cd.salem.glad'
++ head -20
+    RTC_WAKEUP #27: Alarm{309c7b8 type 0 origWhen 1798270200000 whenElapsed 33076083 cd.salem.glad}
+      tag=*walarm*:SONNER
+      type=RTC_WAKEUP origWhen=2026-12-26 07:30:00.000 window=0 exactAllowReason=policy_permission repeatInterval=0 count=0 flags=0x5
+      policyWhenElapsed: requester=+9h10m21s567ms app_standby=-11s989ms device_idle=-- battery_saver=-11s989ms tare=-11s989ms
+      whenElapsed=+9h10m21s567ms maxWhenElapsed=+9h10m21s567ms
+      operation=PendingIntent{6544991: PendingIntentRecord{773b0f6 cd.salem.glad broadcastIntent}}
+      idle-options=Bundle[{android.pendingIntent.backgroundActivityAllowed=false, android:broadcast.temporaryAppAllowlistReasonCode=302, android:broadcast.temporaryAppAllowlistDuration=10000, android:broadcast.temporaryAppAllowlistReason=, android:broadcast.temporaryAppAllowlistType=0, android:broadcast.flags=8}]
+    ELAPSED_WAKEUP #28: Alarm{717cf7 type 2 origWhen 43227395 whenElapsed 43227395 com.google.android.networkstack}
+      tag=*walarm*:DhcpClient.wlan0.RENEW
++ adb shell date 122806592026.50
+Mon Dec 28 06:59:50 UTC 2026
++ sleep 25
++ notes 'lundi 7:00 : message attendu'
+++ adb shell date
++ echo '== lundi 7:00 : message attendu Mon Dec 28 07:00:15 UTC 2026'
+== lundi 7:00 : message attendu Mon Dec 28 07:00:15 UTC 2026
++ adb shell dumpsys notification --noredact
++ grep -E 'NotificationRecord.*cd.salem.glad|android.title=|android.text=|mSound='
++ grep -A4 cd.salem.glad
+    NotificationRecord(0x028306f7: pkg=cd.salem.glad user=UserHandle{0} id=102111909 tag=null importance=4 key=0|cd.salem.glad|102111909|null|10192: Notification(channel=rappels1 shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x10 color=0xff0e3b39 category=reminder actions=2 vis=PUBLIC))
+                android.title=String (Encourage l'équipe)
+                android.text=String (Idée du jour : Exercice du jour : chante ta partie sans la musique, enregistre-toi, réécoute. Tu entendras tout de suite ce qu'il faut corriger.)
+      mSound= android.resource://cd.salem.glad/2130968577
+      effectiveNotificationChannel=NotificationChannel{mId='rappels1', mName=Rappels, mDescription=hasDescription , mImportance=4, mBypassDnd=false, mLockscreenVisibility=-1000, mSound=android.resource://cd.salem.glad/2130968577, mLights=false, mLightColor=0, mVibration=[0, 200, 120, 200], mUserLockedFields=0, mUserVisibleTaskShown=false, mVibrationEnabled=true, mShowBadge=true, mDeleted=false, mDeletedTimeMs=-1, mGroup='null', mAudioAttributes=AudioAttributes: usage=USAGE_NOTIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null, mBlockableSystem=false, mAllowBubbles=-1, mImportanceLockedDefaultApp=false, mOriginalImp=4, mParent=null, mConversationId=null, mDemoted=false, mImportantConvo=false}
+                android.title=String (Need time to focus?)
+                android.text=String (Use Focus mode to pause distracting apps. Tap to set up.)
+      mSound= null
+      effectiveNotificationChannel=NotificationChannel{mId='discovery_notifications', mName=Suggested features, mDescription=, mImportance=2, mBypassDnd=false, mLockscreenVisibility=-1000, mSound=null, mLights=false, mLightColor=0, mVibration=null, mUserLockedFields=0, mUserVisibleTaskShown=false, mVibrationEnabled=false, mShowBadge=true, mDeleted=false, mDeletedTimeMs=-1, mGroup='null', mAudioAttributes=null, mBlockableSystem=false, mAllowBubbles=-1, mImportanceLockedDefaultApp=false, mOriginalImp=2, mParent=null, mConversationId=null, mDemoted=false, mImportantConvo=false}
+--
+        NotificationChannel{mId='alarme1', mName=Alarmes, mDescription=hasDescription , mImportance=4, mBypassDnd=false, mLockscreenVisibility=-1000, mSound=android.resource://cd.salem.glad/2130968576, mLights=false, mLightColor=0, mVibration=[0, 500, 300, 500, 900, 500, 300, 500, 900, 500, 300, 500], mUserLockedFields=0, mUserVisibleTaskShown=false, mVibrationEnabled=true, mShowBadge=true, mDeleted=false, mDeletedTimeMs=-1, mGroup='null', mAudioAttributes=AudioAttributes: usage=USAGE_ALARM content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null, mBlockableSystem=false, mAllowBubbles=-1, mImportanceLockedDefaultApp=false, mOriginalImp=4, mParent=null, mConversationId=null, mDemoted=false, mImportantConvo=false}
+        NotificationChannel{mId='rappels1', mName=Rappels, mDescription=hasDescription , mImportance=4, mBypassDnd=false, mLockscreenVisibility=-1000, mSound=android.resource://cd.salem.glad/2130968577, mLights=false, mLightColor=0, mVibration=[0, 200, 120, 200], mUserLockedFields=0, mUserVisibleTaskShown=false, mVibrationEnabled=true, mShowBadge=true, mDeleted=false, mDeletedTimeMs=-1, mGroup='null', mAudioAttributes=AudioAttributes: usage=USAGE_NOTIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null, mBlockableSystem=false, mAllowBubbles=-1, mImportanceLockedDefaultApp=false, mOriginalImp=4, mParent=null, mConversationId=null, mDemoted=false, mImportantConvo=false}
+        NotificationChannel{mId='ALR', mName=Alerts, mDescription=, mImportance=4, mBypassDnd=false, mLockscreenVisibility=-1000, mSound=content://settings/system/notification_sound, mLights=false, mLightColor=0, mVibration=null, mUserLockedFields=0, mUserVisibleTaskShown=false, mVibrationEnabled=false, mShowBadge=true, mDeleted=false, mDeletedTimeMs=-1, mGroup='null', mAudioAttributes=AudioAttributes: usage=USAGE_NOTIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null, mBlockableSystem=false, mAllowBubbles=-1, mImportanceLockedDefaultApp=true, mOriginalImp=4, mParent=null, mConversationId=null, mDemoted=false, mImportantConvo=false}
+        NotificationChannel{mId='BAT', mName=Battery, mDescription=, mImportance=5, mBypassDnd=false, mLockscreenVisibility=-1000, mSound=file:///product/media/audio/ui/LowBattery.ogg, mLights=false, mLightColor=0, mVibration=null, mUserLockedFields=0, mUserVisibleTaskShown=false, mVibrationEnabled=false, mShowBadge=true, mDeleted=false, mDeletedTimeMs=-1, mGroup='null', mAudioAttributes=AudioAttributes: usage=USAGE_NOTIFICATION_EVENT content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null, mBlockableSystem=true, mAllowBubbles=-1, mImportanceLockedDefaultApp=true, mOriginalImp=5, mParent=null, mConversationId=null, mDemoted=false, mImportantConvo=false}
+        NotificationChannel{mId='DSK', mName=Storage, mDescription=, mImportance=2, mBypassDnd=false, mLockscreenVisibility=-1000, mSound=content://settings/system/notification_sound, mLights=false, mLightColor=0, mVibration=null, mUserLockedFields=0, mUserVisibleTaskShown=false, mVibrationEnabled=false, mShowBadge=true, mDeleted=false, mDeletedTimeMs=-1, mGroup='null', mAudioAttributes=AudioAttributes: usage=USAGE_NOTIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null, mBlockableSystem=false, mAllowBubbles=-1, mImportanceLockedDefaultApp=true, mOriginalImp=2, mParent=null, mConversationId=null, mDemoted=false, mImportantConvo=false}
+        NotificationChannel{mId='HNT', mName=Hints, mDescription=, mImportance=3, mBypassDnd=false, mLockscreenVisibility=-1000, mSound=content://settings/system/notification_sound, mLights=false, mLightColor=0, mVibration=null, mUserLockedFields=0, mUserVisibleTaskShown=false, mVibrationEnabled=false, mShowBadge=true, mDeleted=false, mDeletedTimeMs=-1, mGroup='null', mAudioAttributes=AudioAttributes: usage=USAGE_NOTIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null, mBlockableSystem=false, mAllowBubbles=-1, mImportanceLockedDefaultApp=true, mOriginalImp=3, mParent=null, mConversationId=null, mDemoted=false, mImportantConvo=false}
++ adb shell am start -n cd.salem.glad/.MainActivity
+Starting: Intent { cmp=cd.salem.glad/.MainActivity }
++ sleep 8
++ shot 4-lundi
++ adb exec-out screencap -p
++ adb logcat -d
++ grep -E 'AndroidRuntime|Glad|chromium.*(Error|Uncaught)'
++ tail -40
+12-25 22:18:52.943   329   329 D AndroidRuntime: >>>>>> START com.android.internal.os.ZygoteInit uid 0 <<<<<<
+12-25 22:18:52.949   329   329 I AndroidRuntime: Using default boot image
+12-25 22:18:52.955   329   329 I AndroidRuntime: Leaving lock profiling enabled
+12-25 22:18:58.758   733   733 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
++ true
